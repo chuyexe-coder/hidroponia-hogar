@@ -596,10 +596,11 @@ footer small {
         box-sizing: border-box;
         margin-top: 1.5rem;
     }
-
-/* --- CORRECCIÓN DEFINITIVA PARA SECCIONES EN MÓVIL --- */
+}    
+/* --- CORRECCIONES DEFINITIVAS PARA DISEÑO MÓVIL --- */
 @media (max-width: 850px) {
-    /* Fuerza a que cualquier contenedor de dos columnas se ponga en una sola columna hacia abajo */
+    
+    /* 1. Apilar correctamente las secciones en móvil (adiós al formulario de lado) */
     .contacto-grid, 
     .seccion-doble, 
     .contenedor-principal,
@@ -608,9 +609,10 @@ footer small {
         flex-direction: column !important;
         width: 100% !important;
         box-sizing: border-box !important;
+        float: none !important;
     }
 
-    /* Hace que el formulario ocupe todo el ancho disponible y baje por completo */
+    /* Forzar que el formulario y el aside bajen por completo y ocupen todo el ancho */
     form, 
     .formulario-asesoria, 
     aside, 
@@ -619,7 +621,35 @@ footer small {
         max-width: 100% !important;
         margin-top: 1.5rem !important;
         position: relative !important;
+        left: auto !important;
+        right: auto !important;
+    }
+
+    /* 2. Evitar que el Header y el Footer se partan al hacer scroll horizontal en tablas */
+    body {
+        overflow-x: hidden; /* Evita desbordamientos extraños en el cuerpo */
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    header, 
+    .header-contenedor, 
+    footer, 
+    .footer-contenedor {
+        width: 100vw !important; /* Ocupa exactamente el ancho de la pantalla del celular */
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        position: relative !important; /* Desactiva el sticky problemático en pantallas chicas */
         left: 0 !important;
         right: 0 !important;
     }
-}}
+
+    /* Asegurar que las tablas tengan scroll interno sin romper la estructura */
+    .table-container, 
+    table {
+        width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+    }
+}
