@@ -576,3 +576,24 @@ footer small {
         padding: 0.35rem 0.6rem;
     }
 }    
+/* --- AJUSTE RESPONSIVO PARA CONTENEDORES Y FORMULARIOS EN MÓVIL --- */
+@media (max-width: 850px) {
+    /* Fuerza a que cualquier sección en filas (grid o flex) se ponga en una sola columna */
+    .contacto-grid, 
+    .seccion-doble,
+    main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* Evita que el formulario se desborde o se encime flotando */
+    form, 
+    .formulario-asesoria, 
+    aside {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        margin-top: 1.5rem;
+    }
+}
