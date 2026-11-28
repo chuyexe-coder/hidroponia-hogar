@@ -597,32 +597,29 @@ footer small {
         margin-top: 1.5rem;
     }
 }    
-/* --- CORRECCIONES DEFINITIVAS PARA DISEÑO MÓVIL --- */
+/* --- FORZAR UNA SOLA COLUMNA EN MÓVILES (VERTICAL) --- */
 @media screen and (max-width: 900px) {
-    /* Forzamos que cualquier contenedor en filas se convierta en una sola columna hacia abajo */
+    /* Selecciona cualquier contenedor de dos columnas y lo pone vertical */
     .contacto-grid, 
     .seccion-doble, 
     .contenedor-principal,
-    main {
+    main > div {
         display: flex !important;
         flex-direction: column !important;
         width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
         float: none !important;
     }
 
-    /* Obligamos a que el formulario baje por completo y ocupe todo el ancho disponible */
+    /* Empuja el formulario hacia abajo con espacio limpio */
     form, 
     .formulario-asesoria, 
-    aside, 
-    div[class*="formulario"] {
+    aside {
         width: 100% !important;
         max-width: 100% !important;
-        margin-top: 1.5rem !important;
-        position: relative !important;
-        left: auto !important;
-        right: auto !important;
+        margin-top: 2rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        position: static !important;
         float: none !important;
     }
 }
