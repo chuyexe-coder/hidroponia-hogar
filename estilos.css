@@ -596,4 +596,30 @@ footer small {
         box-sizing: border-box;
         margin-top: 1.5rem;
     }
-}
+
+/* --- CORRECCIÓN DEFINITIVA PARA SECCIONES EN MÓVIL --- */
+@media (max-width: 850px) {
+    /* Fuerza a que cualquier contenedor de dos columnas se ponga en una sola columna hacia abajo */
+    .contacto-grid, 
+    .seccion-doble, 
+    .contenedor-principal,
+    main {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Hace que el formulario ocupe todo el ancho disponible y baje por completo */
+    form, 
+    .formulario-asesoria, 
+    aside, 
+    div[class*="formulario"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 1.5rem !important;
+        position: relative !important;
+        left: 0 !important;
+        right: 0 !important;
+    }
+}}
