@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración del documento y metadatos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agua y Nutrientes | Hidroponía en el Hogar</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Sección del encabezado y menú de navegación -->
+    <header>
+    <div class="header-contenedor">
+       
+        <div class="titulo-logo-fila">
+            <div class="logo-imagen-sitio">
+                 <img src="img/logo.jpg" alt="Logo Hidroponía en el Hogar"> 
+                
+            </div>
+            <div>
+                <h1 class="titulo-sitio">Hidroponía <span style="color: var(--verde-principal);">en el Hogar</span></h1>
+                <p class="subtitulo-sitio">Agricultura urbana sustentable en Oaxaca</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" >Inicio</a></li> <!-- (Ajusta la clase .activo según la página) -->
+                <li><a href="tutorial.html">Tutorial Paso a Paso</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="cultivos.html">Catálogo de Cultivos</a></li>
+                <li><a href="nutrientes.html" class="activo">Agua y Nutrientes</a></li>
+                <li><a href="contacto.html">Comunidad Oaxaca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Contenido principal de mantenimiento, tabla de parámetros y calculadoras -->
+    <main>
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Mantenimiento Práctico</span>
+            <h1>Cuidado del Agua y Solución Nutritiva</h1>
+            <p>En lugar de tierra, tus plantas se alimentan de minerales disueltos. Mantén estos valores para tener plantas siempre sanas.</p>
+        </div>
+
+        <table class="tabla-parametros">
+            <thead>
+                <tr>
+                    <th>Tipo de Planta</th>
+                    <th>pH Ideal</th>
+                    <th>Frecuencia de Cambio de Agua</th>
+                    <th>Horas de Luz Recomendadas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Hortalizas de hoja</strong> (Lechuga, espinaca)</td>
+                    <td>5.5 – 6.2</td>
+                    <td>Cada 15 a 20 días</td>
+                    <td>4 a 6 horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Aromáticas</strong> (Albahaca, menta, cilantro)</td>
+                    <td>5.8 – 6.5</td>
+                    <td>Cada 15 días</td>
+                    <td>5 a 6 horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Fruto</strong> (Jitomate cherry, fresa, chile)</td>
+                    <td>5.8 – 6.3</td>
+                    <td>Cada 10 a 14 días</td>
+                    <td>6 a 8 horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Ornamentales</strong> (Potus, anturio, bambú)</td>
+                    <td>6.0 – 6.8</td>
+                    <td>Cada 25 a 30 días</td>
+                    <td>Luz indirecta en interior</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+            <!-- CALCULADORA DE NUTRIENTES -->
+            <section class="caja-calculadora">
+                <h2>1. Calculadora de Solución Nutritiva</h2>
+                <p style="margin-bottom: 1rem;">Calcula cuántos mililitros de Solución A (5 ml/L) y Solución B (2 ml/L) necesita tu contenedor:</p>
+
+                <div class="form-grupo">
+                    <label for="litros">Capacidad de tu recipiente (litros):</label>
+                    <input type="number" id="litros" min="1" max="500" value="10">
+                </div>
+                <button class="btn" onclick="calcularDosis()">Calcular dosis</button>
+
+                <p id="resultado-dosis" style="margin-top: 1rem; font-weight: 700; color: var(--verde-oscuro);">
+                    Para 10 L: agrega 50 ml de Solución A y 20 ml de Solución B.
+                </p>
+            </section>
+
+            <!-- DIAGNOSTICADOR DE pH -->
+            <section class="caja-calculadora">
+                <h2>2. Verificador Rápido de pH</h2>
+                <p style="margin-bottom: 1rem;">Ingresa el valor que marca tu medidor o tira reactiva de pH para saber si tus plantas pueden absorber nutrientes:</p>
+
+                <div class="form-grupo">
+                    <label for="valorPh">Nivel de pH medido (ej. 6.0):</label>
+                    <input type="number" id="valorPh" step="0.1" min="1" max="14" value="6.0">
+                </div>
+                <button class="btn" onclick="evaluarPh()">Evaluar pH</button>
+
+                <p id="resultado-ph" style="margin-top: 1rem; font-weight: 700; color: var(--verde-oscuro);">
+                    ✅ pH 6.0: Rango óptimo para la mayoría de cultivos hidropónicos.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página general del proyecto -->
+    <footer>
+        <p><strong>Hidroponía en el Hogar</strong> — Educación y difusión de agricultura urbana en Oaxaca</p>
+        <small>Sustentabilidad • Innovación • Cuidado del Medio Ambiente | Todos los derechos reservados</small>
+    </footer>
+
+ 
+    <script>
+        // Función JavaScript para calcular la cantidad exacta de Solución A y Solución B en función de los litros indicados
+        function calcularDosis() {
+            const litros = parseFloat(document.getElementById('litros').value);
+            const salida = document.getElementById('resultado-dosis');
+
+            if (!litros || litros <= 0) {
+                salida.textContent = '⚠️ Ingresa una cantidad válida mayor a 0 litros.';
+                return;
+            }
+
+            const solA = (litros * 5).toFixed(1);
+            const solB = (litros * 2).toFixed(1);
+            salida.textContent = `Para ${litros} L: agrega ${solA} ml de Solución A y ${solB} ml de Solución B.`;
+        }
+
+        // Función JavaScript para evaluar el nivel de pH ingresado y emitir recomendaciones de corrección basadas en los rangos ideales
+        function evaluarPh() {
+            const ph = parseFloat(document.getElementById('valorPh').value);
+            const salida = document.getElementById('resultado-ph');
+
+            if (isNaN(ph) || ph < 1 || ph > 14) {
+                salida.textContent = '⚠️ Ingresa un valor de pH válido entre 1 y 14.';
+            } else if (ph < 5.5) {
+                salida.textContent = '🔽 Agua muy ácida: agrega unas gotas de regulador pH Up (o bicarbonato diluido) para subirlo a 5.8.';
+            } else if (ph > 6.5) {
+                salida.textContent = '🔼 Agua alcalina (común en el agua potable de Oaxaca): agrega unas gotas de ácido cítrico o jugo de limón para bajarlo a 6.0.';
+            } else {
+                salida.textContent = `✅ pH ${ph}: Rango ideal. Tus raíces absorberán todos los minerales correctamente.`;
+            }
+        }
+    </script>
+
+</body>
+</html>

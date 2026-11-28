@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración del documento y metadatos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Paso a Paso | Hidroponía en el Hogar</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+   <!-- Sección del encabezado y menú de navegación -->
+   <header>
+    <div class="header-contenedor">
+       
+        <div class="titulo-logo-fila">
+            <div class="logo-imagen-sitio">
+                 <img src="img/logo.jpg" alt="Logo Hidroponía en el Hogar"> 
+                
+            </div>
+            <div>
+                <h1 class="titulo-sitio">Hidroponía <span style="color: var(--verde-principal);">en el Hogar</span></h1>
+                <p class="subtitulo-sitio">Agricultura urbana sustentable en Oaxaca</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" >Inicio</a></li> 
+                <li><a href="tutorial.html" class="activo">Tutorial Paso a Paso</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="cultivos.html">Catálogo de Cultivos</a></li>
+                <li><a href="nutrientes.html">Agua y Nutrientes</a></li>
+                <li><a href="contacto.html">Comunidad Oaxaca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Contenido principal del tutorial paso a paso y la sección del código QR -->
+    <main>
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Guía 100% Práctica</span>
+            <h1>Cómo hacer tu primer sistema hidropónico</h1>
+            <p>Marca cada paso conforme vayas armando tu huerto en casa:</p>
+
+            <!-- BARRA DE PROGRESO CONTROLADA POR JS -->
+            <div class="barra-progreso-contenedor">
+                <div id="barraProgreso" class="barra-progreso-relleno"></div>
+            </div>
+            <p id="textoProgreso" style="font-weight: 700; color: var(--verde-oscuro);">Progreso: 0 de 4 pasos completados (0%)</p>
+        </div>
+
+        <section class="culebrita-contenedor">
+
+            <!-- PASO 1 -->
+            <div class="paso-fila" id="caja-paso-1">
+                <div class="espacio-imagen paso-imagen">
+                    <img src="img/t1.jpg" alt="Recipiente plástico"> 
+                   
+                </div>
+                <div class="paso-texto">
+                    <span class="numero-paso">Paso 1</span>
+                    <h3>Prepara el contenedor y la tapa</h3>
+                    <p>Consigue un contenedor plástico opaco de 10 a 20 litros. Haz perforaciones circulares en la tapa dejando 15 cm de separación entre cada una.</p>
+                    <button class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem;" onclick="alternarPaso(1, this)">✔ Marcar como hecho</button>
+                </div>
+            </div>
+
+            <div class="flecha-conectora">⤵</div>
+
+            <!-- PASO 2 -->
+            <div class="paso-fila inverso" id="caja-paso-2">
+                <div class="espacio-imagen paso-imagen">
+                     <img src="img/t2.jpg" alt="Solución nutritiva"> 
+                   
+                </div>
+                <div class="paso-texto">
+                    <span class="numero-paso">Paso 2</span>
+                    <h3>Prepara el agua con nutrientes</h3>
+                    <p>Llena el recipiente con agua limpia dejando 3 cm libres antes del borde. Agrega la solución nutritiva hidropónica y ajusta el pH entre 5.5 y 6.5.</p>
+                    <button class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem;" onclick="alternarPaso(2, this)">✔ Marcar como hecho</button>
+                </div>
+            </div>
+
+            <div class="flecha-conectora">⤶</div>
+
+            <!-- PASO 3 -->
+            <div class="paso-fila" id="caja-paso-3">
+                <div class="espacio-imagen paso-imagen">
+                     <img src="img/t3.jpg" alt="Plántula en canastilla"> 
+                    
+                </div>
+                <div class="paso-texto">
+                    <span class="numero-paso">Paso 3</span>
+                    <h3>Coloca tus plántulas en las canastillas</h3>
+                    <p>Lava suavemente las raíces de tus plántulas para quitar restos de tierra. Sujétalas con esponja agrícola dentro de las canastillas perforadas.</p>
+                    <button class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem;" onclick="alternarPaso(3, this)">✔ Marcar como hecho</button>
+                </div>
+            </div>
+
+            <div class="flecha-conectora">⤵</div>
+
+            <!-- PASO 4 -->
+            <div class="paso-fila inverso" id="caja-paso-4">
+                <div class="espacio-imagen paso-imagen">
+                    <img src="img/t4.jpg" alt="Oxigenación y luz"> 
+                    
+                </div>
+                <div class="paso-texto">
+                    <span class="numero-paso">Paso 4</span>
+                    <h3>Ubica en buena luz y oxigena</h3>
+                    <p>Coloca tu sistema donde reciba de 4 a 6 horas de luz solar. Oxigena el agua diariamente agitándola o usando una pequeña bomba de aire.</p>
+                    <button class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem;" onclick="alternarPaso(4, this)">✔ Marcar como hecho</button>
+                </div>
+            </div>
+
+        </section>
+        <section style="max-width: 600px; margin: 3rem auto 1.5rem; text-align: center; padding: 2rem; border: 2px dashed var(--verde-principal); border-radius: 15px; background-color: #f9fdf9;">
+            <span class="etiqueta">Guía Avanzada</span>
+            <h2 style="color: var(--verde-oscuro); margin-top: 0.5rem;">¿Quieres información más específica para realizar tu primera hidroponía?</h2>
+            <p style="font-size: 1.1rem; font-weight: 600; color: var(--verde-principal); margin-bottom: 1.2rem;">Escanea el QR</p>
+            
+            <div style="display: inline-block; padding: 12px; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+              
+                <img src="img/qr.png" alt="Código QR Guía Hidropónica" style="width: 180px; height: 180px; display: block; object-fit: contain;">
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página con información de derechos -->
+    <footer>
+        <p><strong>Hidroponía en el Hogar</strong> — Educación y difusión de agricultura urbana en Oaxaca</p>
+        <small>Sustentabilidad • Innovación • Cuidado del Medio Ambiente | Todos los derechos reservados</small>
+    </footer>
+
+
+    <script>
+        const pasosCompletados = { 1: false, 2: false, 3: false, 4: false };
+
+        // Función JavaScript para alternar el estado completado/pendiente de cada paso y actualizar el estilo visual de la tarjeta
+        function alternarPaso(numero, boton) {
+            pasosCompletados[numero] = !pasosCompletados[numero];
+            const caja = document.getElementById(`caja-paso-${numero}`);
+
+            if (pasosCompletados[numero]) {
+                caja.classList.add('paso-completado');
+                boton.textContent = '✅ Paso completado';
+            } else {
+                caja.classList.remove('paso-completado');
+                boton.textContent = '✔ Marcar como hecho';
+            }
+
+            actualizarProgreso();
+        }
+
+        // Función JavaScript para calcular y actualizar dinámicamente la barra de progreso y el texto de avance del usuario
+        function actualizarProgreso() {
+            const total = 4;
+            const hechos = Object.values(pasosCompletados).filter(Boolean).length;
+            const porcentaje = (hechos / total) * 100;
+
+            document.getElementById('barraProgreso').style.width = porcentaje + '%';
+            const texto = document.getElementById('textoProgreso');
+
+            if (hechos === total) {
+                texto.textContent = '🎉 ¡Felicidades! Has completado todos los pasos de tu sistema hidropónico.';
+            } else {
+                texto.textContent = `Progreso: ${hechos} de ${total} pasos completados (${porcentaje}%)`;
+            }
+        }
+    </script>
+
+</body>
+</html>

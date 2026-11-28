@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración del documento y metadatos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Cultivos | Hidroponía en el Hogar</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Sección del encabezado y barra de navegación principal -->
+    <header>
+    <div class="header-contenedor">
+       
+        <div class="titulo-logo-fila">
+            <div class="logo-imagen-sitio">
+                 <img src="img/logo.jpg" alt="Logo Hidroponía en el Hogar"> 
+                
+            </div>
+            <div>
+                <h1 class="titulo-sitio">Hidroponía <span style="color: var(--verde-principal);">en el Hogar</span></h1>
+                <p class="subtitulo-sitio">Agricultura urbana sustentable en Oaxaca</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" >Inicio</a></li>
+                <li><a href="tutorial.html">Tutorial Paso a Paso</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="cultivos.html" class="activo">Catálogo de Cultivos</a></li>
+                <li><a href="nutrientes.html">Agua y Nutrientes</a></li>
+                <li><a href="contacto.html">Comunidad Oaxaca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Contenido principal del catálogo de cultivos con filtros interactivos -->
+    <main>
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Fichas Técnicas</span>
+            <h1>¿Qué puedes cultivar en tu hogar?</h1>
+            <p>Filtra por categoría o escribe el nombre de la planta que te interesa:</p>
+        </div>
+
+        <!-- CONTROLES DE FILTRO CON JAVASCRIPT -->
+        <div style="max-width: 400px; margin: 0 auto 1.2rem;">
+            <input type="text" id="buscadorCultivo" placeholder="🔍 Buscar planta (ej. lechuga, albahaca...)"
+                   style="width: 100%; padding: 0.75rem; border: 1px solid var(--verde-principal); border-radius: 10px;">
+        </div>
+
+        <div class="filtros-contenedor">
+            <button class="btn-filtro activo" onclick="filtrarCategoria('todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('comestible', this)">Comestibles</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('aromatica', this)">Aromáticas</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('ornamental', this)">Ornamentales</button>
+        </div>
+
+        <section class="grid-3" id="listaCultivos">
+            <article class="tarjeta cultivo-item" data-categoria="comestible">
+                <div class="espacio-imagen tarjeta-imagen">
+                    <img src="img/c1.jpg" alt="Lechuga hidropónica">
+                </div>
+                <span class="etiqueta">Comestible • Principiante</span>
+                <h3>Lechuga</h3>
+                <p><strong>Cosecha:</strong> 35 a 45 días.<br>
+                <strong>Luz:</strong> 4-5 horas diarias.<br>
+                <strong>Sistema ideal:</strong> Raíz flotante.</p>
+            </article>
+
+            <article class="tarjeta cultivo-item" data-categoria="aromatica">
+                <div class="espacio-imagen tarjeta-imagen">
+                    <img src="img/c2.jpg" alt="Albahaca hidropónica"> 
+                </div>
+                <span class="etiqueta">Aromática • Principiante</span>
+                <h3>Albahaca y Menta</h3>
+                <p><strong>Cosecha:</strong> Cortes continuos desde los 30 días.<br>
+                <strong>Luz:</strong> 5-6 horas diarias.<br>
+                <strong>Sistema ideal:</strong> Mecha o raíz flotante.</p>
+            </article>
+
+            <article class="tarjeta cultivo-item" data-categoria="comestible">
+                <div class="espacio-imagen tarjeta-imagen">
+                    <img src="img/c3.jpg" alt="Espinaca hidropónica"> 
+                </div>
+                <span class="etiqueta">Comestible • Principiante</span>
+                <h3>Espinaca y Acelga</h3>
+                <p><strong>Cosecha:</strong> 40 a 50 días.<br>
+                <strong>Luz:</strong> Semisombra o 4 horas de sol suave.<br>
+                <strong>Sistema ideal:</strong> Raíz flotante o tubos NFT.</p>
+            </article>
+
+            <article class="tarjeta cultivo-item" data-categoria="comestible">
+                <div class="espacio-imagen tarjeta-imagen">
+                    <img src="img/c4.jpg" alt="Jitomate cherry"> 
+                </div>
+                <span class="etiqueta">Comestible • Intermedio</span>
+                <h3>Jitomate Cherry</h3>
+                <p><strong>Cosecha:</strong> 65 a 75 días.<br>
+                <strong>Luz:</strong> 6 a 8 horas de sol directo.<br>
+                <strong>Sistema ideal:</strong> Cubeta holandesa con tezontle.</p>
+            </article>
+
+            <article class="tarjeta cultivo-item" data-categoria="comestible">
+                <div class="espacio-imagen tarjeta-imagen">
+                     <img src="img/c5.jpg" alt="Fresas hidropónicas"> 
+                </div>
+                <span class="etiqueta">Comestible • Intermedio</span>
+                <h3>Fresa</h3>
+                <p><strong>Cosecha:</strong> 60 a 80 días.<br>
+                <strong>Luz:</strong> 6 horas diarias.<br>
+                <strong>Sistema ideal:</strong> Torres verticales de PVC.</p>
+            </article>
+
+            <article class="tarjeta cultivo-item" data-categoria="ornamental">
+                <div class="espacio-imagen tarjeta-imagen">
+                    <img src="img/c6.jpg" alt="Potus en agua"> 
+                </div>
+                <br>
+                <span class="etiqueta">Ornamental • Muy Fácil</span>
+                <h3>Potus y Ornamentales</h3>
+                <p><strong>Cosecha:</strong> Decorativa permanente.<br>
+                <strong>Luz:</strong> Luz indirecta brillante.<br>
+                <strong>Sistema ideal:</strong> Floreros de cristal con nutrientes al 50%.</p>
+            </article>
+        </section>
+    </main>
+
+    <!-- Pie de página con información institucional -->
+    <footer>
+        <p><strong>Hidroponía en el Hogar</strong> — Educación y difusión de agricultura urbana en Oaxaca</p>
+        <small>Sustentabilidad • Innovación • Cuidado del Medio Ambiente | Todos los derechos reservados</small>
+    </footer>
+
+    <!-- JAVASCRIPT DEL BUSCADOR Y FILTROS -->
+    <script>
+        let categoriaActual = 'todos';
+        const buscador = document.getElementById('buscadorCultivo');
+        const tarjetas = document.querySelectorAll('.cultivo-item');
+
+        // Función JavaScript para manejar los botones de categoría y actualizar el filtro activo visualmente
+        function filtrarCategoria(categoria, boton) {
+            categoriaActual = categoria;
+            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+            aplicarFiltros();
+        }
+
+        buscador.addEventListener('input', aplicarFiltros);
+
+        // Función JavaScript para filtrar de forma dinámica las tarjetas de cultivos según la categoría y el texto ingresado en el buscador
+        function aplicarFiltros() {
+            const texto = buscador.value.toLowerCase();
+
+            tarjetas.forEach(tarjeta => {
+                const cat = tarjeta.getAttribute('data-categoria');
+                const contenido = tarjeta.textContent.toLowerCase();
+                const coincideCat = (categoriaActual === 'todos' || cat === categoriaActual);
+                const coincideTexto = contenido.includes(texto);
+
+                tarjeta.style.display = (coincideCat && coincideTexto) ? 'block' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>

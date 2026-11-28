@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración del documento y metadatos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | Hidroponía en el Hogar</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Sección del encabezado y barra de navegación principal -->
+    <header>
+    <div class="header-contenedor">
+       
+        <div class="titulo-logo-fila">
+            <div class="logo-imagen-sitio">
+                 <img src="img/logo.jpg" alt="Logo Hidroponía en el Hogar"> 
+                
+            </div>
+            <div>
+                <h1 class="titulo-sitio">Hidroponía <span style="color: var(--verde-principal);">en el Hogar</span></h1>
+                <p class="subtitulo-sitio">Agricultura urbana sustentable en Oaxaca</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" >Inicio</a></li> <!-- (Ajusta la clase .activo según la página) -->
+                <li><a href="tutorial.html">Tutorial Paso a Paso</a></li>
+                <li><a href="galeria.html" class="activo">Galería</a></li>
+                <li><a href="cultivos.html">Catálogo de Cultivos</a></li>
+                <li><a href="nutrientes.html">Agua y Nutrientes</a></li>
+                <li><a href="contacto.html">Comunidad Oaxaca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Contenido principal interactivo de la galería visual -->
+    <main>
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Inspiración Visual</span>
+            <h1>Galería de Sistemas en Espacios Pequeños</h1>
+            <p>Haz clic en cualquiera de las imágenes laterales para destacarla en el visor central.</p>
+        </div>
+
+        <section class="galeria-layout">
+
+            <!-- COLUMNA IZQUIERDA (3 imágenes pequeñas) -->
+            <div class="columna-lateral">
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Germinación en Esponja', 'Semillas brotando sin tierra en cubos de espuma agrícola húmeda.', 'img/galeria-izq-1.jpg')">
+                     <img src="img/g1.jpg" alt="Detalle 1"> 
+                    
+                </div>
+
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Raíces Blancas y Sanas', 'Sistema radicular oxigenado absorbiendo nutrientes directamente del agua.', 'img/galeria-izq-2.jpg')">
+                     <img src="img/g2.jpg" alt="Detalle 2"> 
+                    
+                </div>
+
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Albahaca en Ventana', 'Cultivo aromático compacto ideal para departamentos sin patio.', 'img/galeria-izq-3.jpg')">
+                     <img src="img/g3.jpg" alt="Detalle 3"> 
+                  
+                </div>
+            </div>
+
+
+            <div>
+                <div class="espacio-imagen img-central-grande" id="visorCentral">
+                    <img id="imgPrincipal" src="img/g7.jpg" alt="Huerto hidropónico principal">
+                   
+                </div>
+            </div>
+
+           
+            <div class="columna-lateral">
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Sistema Vertical en Pared', 'Aprovechamiento de muros soleados con tubos PVC reciclados.', 'img/galeria-der-1.jpg')">
+                     <img src="img/g4.jpg" alt="Detalle 4"> 
+                    
+                </div>
+
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Cosecha de Lechuga Fresca', 'Hojas crujientes cosechadas en 40 días sin pesticidas.', 'img/galeria-der-2.jpg')">
+                     <img src="img/g5.jpg" alt="Detalle 5"> 
+                  
+                </div>
+
+                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                     onclick="destacarEnCentro('Plantas Ornamentales en Agua', 'Decoración limpia para salas y escritorios urbanos.', 'img/galeria-der-3.jpg')">
+                    <img src="img/g6.jpg" alt="Detalle 6"> 
+                   
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Pie de página institucional -->
+    <footer>
+        <p><strong>Hidroponía en el Hogar</strong> — Educación y difusión de agricultura urbana en Oaxaca</p>
+        <small>Sustentabilidad • Innovación • Cuidado del Medio Ambiente | Todos los derechos reservados</small>
+    </footer>
+
+    <!-- JAVASCRIPT DE LA GALERÍA -->
+  <script>
+    // Selecciona todos los cuadros laterales y la imagen principal del centro
+    const miniaturas = document.querySelectorAll('.columna-lateral .espacio-imagen');
+    const imgCentral = document.getElementById('imgPrincipal');
+
+    // Script JavaScript que gestiona el evento de clic para intercambiar dinámicamente las imágenes de la galería
+    miniaturas.forEach(caja => {
+        caja.style.cursor = 'pointer';
+        
+        caja.addEventListener('click', function () {
+            const imgLateral = this.querySelector('img');
+            
+            if (imgLateral && imgCentral) {
+                // Guarda temporalmente la imagen que estaba en el centro
+                const srcAnterior = imgCentral.src;
+                const altAnterior = imgCentral.alt;
+
+                // Pone la imagen lateral en el centro
+                imgCentral.src = imgLateral.src;
+                imgCentral.alt = imgLateral.alt;
+
+                // Manda la que estaba en el centro al espacio lateral (intercambio)
+                imgLateral.src = srcAnterior;
+                imgLateral.alt = altAnterior;
+            }
+        });
+    });
+</script>
+</body>
+</html>

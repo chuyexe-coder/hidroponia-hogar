@@ -1,0 +1,533 @@
+/* =========================================
+   ESTILOS GLOBALES - HIDROPONÍA EN EL HOGAR
+   ========================================= */
+/* Definición de variables globales de diseño (colores y sombras base) */
+:root {
+    --verde-oscuro: #14532d;
+    --verde-principal: #16a34a;
+    --verde-hover: #15803d;
+    --verde-claro: #dcfce7;
+    --verde-fondo: #f0fdf4;
+    --blanco: #ffffff;
+    --gris-texto: #334155;
+    --gris-suave: #64748b;
+    --borde: #cbd5e1;
+    --sombra: 0 4px 12px rgba(20, 83, 45, 0.08);
+}
+
+/* Reset general de márgenes y tipografía para todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilos base para el cuerpo de la página */
+body {
+    background-color: var(--blanco);
+    color: var(--gris-texto);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- ENCABEZADO Y NAVEGACIÓN --- */
+/* --- NUEVO ENCABEZADO Y DISTRIBUCIÓN --- */
+/* Estilo general para la barra de navegación superior fija */
+header {
+    background-color: var(--blanco);
+    border-bottom: 2px solid var(--verde-claro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.header-contenedor {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+/* Fila superior: Logo al lado del Título principal */
+.titulo-logo-fila {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Contenedor circular con borde decorativo para el logotipo del sitio */
+.logo-imagen-sitio {
+    width: 65px;
+    height: 65px;
+    background-color: var(--verde-fondo);
+    border: 2px dashed var(--verde-principal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.logo-imagen-sitio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titulo-sitio {
+    font-size: 2rem;
+    color: var(--verde-oscuro);
+    font-weight: 800;
+}
+
+.subtitulo-sitio {
+    font-size: 0.95rem;
+    color: var(--gris-suave);
+}
+
+/* Barra de navegación situada debajo del título */
+nav {
+    border-top: 1px solid var(--verde-claro);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--gris-texto);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+nav a:hover,
+nav a.activo {
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+}
+/* --- CONTENEDORES PRINCIPALES --- */
+/* Contenedor principal dinámico para el cuerpo de las vistas */
+main {
+    flex: 1;
+    max-width: 1150px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 0.8rem;
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+/* --- ESPACIOS RESERVADOS PARA TUS IMÁGENES --- */
+/* Contenedor con borde punteado para las imágenes del sistema */
+.espacio-imagen {
+    background-color: var(--verde-fondo);
+    border: 2px dashed var(--verde-principal);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.2rem;
+    color: var(--verde-oscuro);
+    overflow: hidden;
+    position: relative;
+}
+
+.espacio-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.espacio-imagen p {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.espacio-imagen small {
+    color: var(--gris-suave);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+/* --- BOTONES --- */
+/* Botón principal interactivo estilizado */
+.btn {
+    display: inline-block;
+    background-color: var(--verde-principal);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.btn:hover {
+    background-color: var(--verde-hover);
+}
+
+/* --- PÁGINA INICIO (HERO Y TARJETAS) --- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+    background-color: var(--verde-fondo);
+    padding: 2.5rem;
+    border-radius: 18px;
+    margin-bottom: 3rem;
+    border: 1px solid var(--verde-claro);
+}
+
+.hero-imagen {
+    height: 330px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--verde-claro);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.tarjeta-imagen {
+    height: 180px;
+    margin-bottom: 1rem;
+}
+
+/* --- PÁGINA 1: TUTORIAL EN FORMA DE CULEBRITA --- */
+.culebrita-contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.paso-fila {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: var(--verde-fondo);
+    border: 1px solid var(--verde-claro);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+/* Invierte el orden en los pasos pares para crear el zigzag */
+.paso-fila.inverso {
+    flex-direction: row-reverse;
+}
+
+.paso-imagen {
+    width: 260px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.paso-texto {
+    flex: 1;
+}
+
+.numero-paso {
+    display: inline-block;
+    background-color: var(--verde-principal);
+    color: var(--blanco);
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.flecha-conectora {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--verde-principal);
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* --- PÁGINA 2: GALERÍA (IMAGEN GRANDE AL CENTRO Y PEQUEÑAS A LOS LADOS) --- */
+.galeria-layout {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr 1fr;
+    gap: 1.2rem;
+    align-items: stretch;
+}
+
+.columna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.img-pequena {
+    height: 190px;
+}
+
+.img-central-grande {
+    height: 100%;
+    min-height: 615px;
+    border-width: 3px;
+}
+
+/* --- PÁGINA 4: NUTRIENTES Y CUIDADOS (TABLA Y CALCULADORA) --- */
+.tabla-parametros {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabla-parametros th {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    padding: 1rem;
+    text-align: left;
+}
+
+.tabla-parametros td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+.caja-calculadora {
+    background-color: var(--verde-fondo);
+    border: 1px solid var(--verde-principal);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-top:2rem;
+}
+
+.form-grupo {
+    margin-bottom: 1rem;
+}
+
+.form-grupo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--verde-oscuro);
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* --- PIE DE PÁGINA --- */
+/* Estilo del pie de página principal */
+footer {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+footer small {
+    color: var(--verde-claro);
+}
+
+/* --- RESPONSIVO PARA CELULARES --- */
+@media (max-width: 850px) {
+    .hero,
+    .galeria-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .img-central-grande {
+        min-height: 300px;
+        order: -1; /* Muestra la imagen grande arriba en móvil */
+    }
+
+    .paso-fila,
+    .paso-fila.inverso {
+        flex-direction: column;
+    }
+
+    .paso-imagen {
+        width: 100%;
+    }
+}
+
+.barra-progreso-contenedor {
+    background-color: var(--verde-claro);
+    border-radius: 20px;
+    height: 14px;
+    width: 100%;
+    max-width: 500px;
+    margin: 1rem auto;
+    overflow: hidden;
+}
+
+.barra-progreso-relleno {
+    background-color: var(--verde-principal);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.paso-completado {
+    border: 2px solid var(--verde-principal);
+    background-color: #dcfce7;
+}
+
+.filtros-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.btn-filtro {
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    border: 1px solid var(--verde-principal);
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-filtro.activo,
+.btn-filtro:hover {
+    background-color: var(--verde-principal);
+    color: var(--blanco);
+}
+
+.modal-visor {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 83, 45, 0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.modal-contenido {
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 550px;
+    width: 100%;
+    text-align: center;
+}
+/* Regla CSS para ajustar el objeto de imagen en tarjetas y conservar su proporción natural */
+.tarjeta .espacio-imagen img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 220px !important;
+        object-fit: contain !important;
+        display: block;
+        margin: 0 auto;
+    }
+/* Regla CSS para el despliegue en bloque alineado de la caja de imagen en las fichas */
+.tarjeta .espacio-imagen {
+        display: inline-block !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        padding: 12px 18px 20px 22px !important;
+    }
+    .tarjeta {
+        text-align: center !important; /* Centra todo dentro de la tarjeta para que se vea simétrico */
+    }
+    .tarjeta .espacio-imagen img {
+        height: auto !important;
+        max-height: 220px !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
+    /* Alinea el texto de la tarjeta de nuevo a la izquierda para mantener el diseño original */
+    .tarjeta h3, .tarjeta p, .tarjeta .etiqueta {
+        text-align: left !important;
+    }
