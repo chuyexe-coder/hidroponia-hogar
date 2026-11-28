@@ -531,3 +531,48 @@ footer small {
     .tarjeta h3, .tarjeta p, .tarjeta .etiqueta {
         text-align: left !important;
     }
+/* --- AJUSTE RESPONSIVO PARA EL MENÚ EN CELULARES --- */
+@media (max-width: 850px) {
+    /* Reduce los espacios del contenedor principal del header en móvil */
+    .header-contenedor {
+        padding: 0.8rem 1rem 0.3rem 1rem;
+    }
+
+    /* Hace que el logo y el título principal no ocupen tanto espacio vertical */
+    .titulo-logo-fila {
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .logo-imagen-sitio {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+
+    .titulo-sitio {
+        font-size: 1.5rem;
+    }
+
+    .subtitulo-sitio {
+        font-size: 0.85rem;
+    }
+
+    /* Optimiza la barra de navegación para que los enlaces fluyan mejor y no se amontonen */
+    nav {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+        overflow-x: auto; /* Permite deslizar los botones de menú hacia los lados si no caben */
+        white-space: nowrap;
+    }
+
+    nav ul {
+        gap: 0.3rem;
+        flex-wrap: nowrap; /* Evita que los botones bajen de renglón de golpe */
+    }
+
+    nav a {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.6rem;
+    }
+}    
