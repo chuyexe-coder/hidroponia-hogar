@@ -643,3 +643,19 @@ footer small {
         overflow-x: auto !important;
         display: block !important;
     }
+/* =========================================================================
+   [NUEVO] ANIMACIÓN DE APARICIÓN GRADUAL AL HACER SCROLL (SCROLL REVEAL)
+   Sirve para ocultar inicialmente las secciones/tarjetas y deslizarlas 
+   suavemente hacia arriba conforme el usuario baja en la pantalla.
+   ========================================================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

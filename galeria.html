@@ -48,19 +48,20 @@
 
             <!-- COLUMNA IZQUIERDA (3 imágenes pequeñas) -->
             <div class="columna-lateral">
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <!-- [NUEVO] Se añade class="reveal" a cada recuadro de fotografía de la galería -->
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Germinación en Esponja', 'Semillas brotando sin tierra en cubos de espuma agrícola húmeda.', 'img/galeria-izq-1.jpg')">
                      <img src="img/g1.jpg" alt="Detalle 1"> 
                     
                 </div>
 
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Raíces Blancas y Sanas', 'Sistema radicular oxigenado absorbiendo nutrientes directamente del agua.', 'img/galeria-izq-2.jpg')">
                      <img src="img/g2.jpg" alt="Detalle 2"> 
                     
                 </div>
 
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Albahaca en Ventana', 'Cultivo aromático compacto ideal para departamentos sin patio.', 'img/galeria-izq-3.jpg')">
                      <img src="img/g3.jpg" alt="Detalle 3"> 
                   
@@ -69,7 +70,8 @@
 
 
             <div>
-                <div class="espacio-imagen img-central-grande" id="visorCentral">
+                <!-- [NUEVO] Se añade class="reveal" al visor central principal -->
+                <div class="espacio-imagen img-central-grande reveal" id="visorCentral">
                     <img id="imgPrincipal" src="img/g7.jpg" alt="Huerto hidropónico principal">
                    
                 </div>
@@ -77,19 +79,19 @@
 
            
             <div class="columna-lateral">
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Sistema Vertical en Pared', 'Aprovechamiento de muros soleados con tubos PVC reciclados.', 'img/galeria-der-1.jpg')">
                      <img src="img/g4.jpg" alt="Detalle 4"> 
                     
                 </div>
 
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Cosecha de Lechuga Fresca', 'Hojas crujientes cosechadas en 40 días sin pesticidas.', 'img/galeria-der-2.jpg')">
                      <img src="img/g5.jpg" alt="Detalle 5"> 
                   
                 </div>
 
-                <div class="espacio-imagen img-pequena" style="cursor: pointer;"
+                <div class="espacio-imagen img-pequena reveal" style="cursor: pointer;"
                      onclick="destacarEnCentro('Plantas Ornamentales en Agua', 'Decoración limpia para salas y escritorios urbanos.', 'img/galeria-der-3.jpg')">
                     <img src="img/g6.jpg" alt="Detalle 6"> 
                    
@@ -132,6 +134,28 @@
                 imgLateral.alt = altAnterior;
             }
         });
+    });
+
+    /* =========================================================================
+       [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+       Hace que las fotografías de la galería aparezcan suavemente al bajar.
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", function () {
+        const revealElements = document.querySelectorAll(".reveal");
+
+        function checkReveal() {
+            const triggerBottom = window.innerHeight * 0.88;
+
+            revealElements.forEach((element) => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    element.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", checkReveal);
+        checkReveal();
     });
 </script>
 </body>

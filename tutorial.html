@@ -53,7 +53,8 @@
         <section class="culebrita-contenedor">
 
             <!-- PASO 1 -->
-            <div class="paso-fila" id="caja-paso-1">
+            <!-- [NUEVO] Se añade class="reveal" a cada paso y flecha del recorrido para aparecer secuencialmente -->
+            <div class="paso-fila reveal" id="caja-paso-1">
                 <div class="espacio-imagen paso-imagen">
                     <img src="img/t1.jpg" alt="Recipiente plástico"> 
                    
@@ -66,10 +67,10 @@
                 </div>
             </div>
 
-            <div class="flecha-conectora">⤵</div>
+            <div class="flecha-conectora reveal">⤵</div>
 
             <!-- PASO 2 -->
-            <div class="paso-fila inverso" id="caja-paso-2">
+            <div class="paso-fila inverso reveal" id="caja-paso-2">
                 <div class="espacio-imagen paso-imagen">
                      <img src="img/t2.jpg" alt="Solución nutritiva"> 
                    
@@ -82,10 +83,10 @@
                 </div>
             </div>
 
-            <div class="flecha-conectora">⤶</div>
+            <div class="flecha-conectora reveal">⤶</div>
 
             <!-- PASO 3 -->
-            <div class="paso-fila" id="caja-paso-3">
+            <div class="paso-fila reveal" id="caja-paso-3">
                 <div class="espacio-imagen paso-imagen">
                      <img src="img/t3.jpg" alt="Plántula en canastilla"> 
                     
@@ -98,10 +99,10 @@
                 </div>
             </div>
 
-            <div class="flecha-conectora">⤵</div>
+            <div class="flecha-conectora reveal">⤵</div>
 
             <!-- PASO 4 -->
-            <div class="paso-fila inverso" id="caja-paso-4">
+            <div class="paso-fila inverso reveal" id="caja-paso-4">
                 <div class="espacio-imagen paso-imagen">
                     <img src="img/t4.jpg" alt="Oxigenación y luz"> 
                     
@@ -115,7 +116,9 @@
             </div>
 
         </section>
-        <section style="max-width: 600px; margin: 3rem auto 1.5rem; text-align: center; padding: 2rem; border: 2px dashed var(--verde-principal); border-radius: 15px; background-color: #f9fdf9;">
+
+        <!-- [NUEVO] Se añade class="reveal" a la tarjeta final del código QR -->
+        <section class="reveal" style="max-width: 600px; margin: 3rem auto 1.5rem; text-align: center; padding: 2rem; border: 2px dashed var(--verde-principal); border-radius: 15px; background-color: #f9fdf9;">
             <span class="etiqueta">Guía Avanzada</span>
             <h2 style="color: var(--verde-oscuro); margin-top: 0.5rem;">¿Quieres información más específica para realizar tu primera hidroponía?</h2>
             <p style="font-size: 1.1rem; font-weight: 600; color: var(--verde-principal); margin-bottom: 1.2rem;">Escanea el QR</p>
@@ -168,6 +171,28 @@
                 texto.textContent = `Progreso: ${hechos} de ${total} pasos completados (${porcentaje}%)`;
             }
         }
+
+        /* =========================================================================
+           [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+           Detecta cuando cada paso del tutorial entra en pantalla al deslizar hacia abajo.
+           ========================================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.88;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal();
+        });
     </script>
 
 </body>

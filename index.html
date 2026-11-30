@@ -46,7 +46,8 @@
 </div>
     <!-- Contenido principal de la página de inicio (Hero y calculadoras) -->
     <main>
-        <section class="hero">
+        <!-- [NUEVO] Se añade class="reveal" a la sección principal (hero) para su aparición gradual -->
+        <section class="hero reveal">
             <div>
                 <span class="etiqueta">Agricultura Urbana en Oaxaca</span>
                 <h1>Cultiva vida fresca en casa, sin necesidad de tierra ni jardín</h1>
@@ -62,8 +63,8 @@
             </div>
         </section>
 
-  
-        <section class="caja-calculadora" style="margin-bottom: 3rem; text-align: center;">
+        <!-- [NUEVO] Se añade class="reveal" a la calculadora de ahorro de agua -->
+        <section class="caja-calculadora reveal" style="margin-bottom: 3rem; text-align: center;">
             <span class="etiqueta">Sustentabilidad en Acción</span>
             <h2>Calcula tu ahorro de agua en casa</h2>
             <p>Desliza para elegir cuántas plantas deseas cultivar y descubre cuánto agua ahorras al mes frente a macetas con tierra:</p>
@@ -81,7 +82,8 @@
         </section>
 
         <section style="margin-bottom: 3rem;">
-            <div class="encabezado-seccion">
+            <!-- [NUEVO] Se añade class="reveal" al encabezado de la sección -->
+            <div class="encabezado-seccion reveal">
                 <span class="etiqueta">Aprende lo básico</span>
                 <h2>¿Qué es la Hidroponía?</h2>
                 <p style="max-width: 750px; margin: 0 auto;">
@@ -90,7 +92,8 @@
             </div>
 
             <div class="grid-3">
-                <article class="tarjeta">
+                <!-- [NUEVO] Se añade class="reveal" a cada tarjeta de categoría de cultivo -->
+                <article class="tarjeta reveal">
                     <div class="espacio-imagen tarjeta-imagen">
                        <img src="img/comes.jpg">
                     </div>
@@ -98,7 +101,7 @@
                     <p>Cosecha tus propias ensaladas frescas libres de pesticidas directamente en tu cocina o terraza.</p>
                 </article>
 
-                <article class="tarjeta">
+                <article class="tarjeta reveal">
                     <div class="espacio-imagen tarjeta-imagen">
                         <img src="img/aromaticas.jpg">
                     </div>
@@ -106,7 +109,7 @@
                     <p>Ideales para principiantes. Crecen rápido en recipientes compactos junto a una ventana soleada.</p>
                 </article>
 
-                <article class="tarjeta">
+                <article class="tarjeta reveal">
                     <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/orna.jpg">
                     </div>
@@ -137,6 +140,29 @@
 
             numPlantas.textContent = cantidad;
             resultadoAhorro.innerHTML = `💧 Con ${cantidad} plantas ahorras aproximadamente <strong>${litrosAhorrados} litros de agua al mes</strong> y ocupas solo <strong>${espacioM2} m²</strong>.`;
+        });
+
+        /* =========================================================================
+           [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+           Detecta cuando los elementos con clase 'reveal' entran en el área visible
+           de la pantalla al bajar (scroll) y activa su animación CSS.
+           ========================================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.88;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal(); // Activa los elementos visibles al cargar la página
         });
     </script>
 

@@ -44,7 +44,8 @@
             <p>En lugar de tierra, tus plantas se alimentan de minerales disueltos. Mantén estos valores para tener plantas siempre sanas.</p>
         </div>
 
-        <table class="tabla-parametros">
+        <!-- [NUEVO] Se añade class="reveal" a la tabla de parámetros -->
+        <table class="tabla-parametros reveal">
             <thead>
                 <tr>
                     <th>Tipo de Planta</th>
@@ -83,7 +84,8 @@
 
         <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
             <!-- CALCULADORA DE NUTRIENTES -->
-            <section class="caja-calculadora">
+            <!-- [NUEVO] Se añade class="reveal" a cada calculadora interactiva -->
+            <section class="caja-calculadora reveal">
                 <h2>1. Calculadora de Solución Nutritiva</h2>
                 <p style="margin-bottom: 1rem;">Calcula cuántos mililitros de Solución A (5 ml/L) y Solución B (2 ml/L) necesita tu contenedor:</p>
 
@@ -99,7 +101,7 @@
             </section>
 
             <!-- DIAGNOSTICADOR DE pH -->
-            <section class="caja-calculadora">
+            <section class="caja-calculadora reveal">
                 <h2>2. Verificador Rápido de pH</h2>
                 <p style="margin-bottom: 1rem;">Ingresa el valor que marca tu medidor o tira reactiva de pH para saber si tus plantas pueden absorber nutrientes:</p>
 
@@ -154,6 +156,28 @@
                 salida.textContent = `✅ pH ${ph}: Rango ideal. Tus raíces absorberán todos los minerales correctamente.`;
             }
         }
+
+        /* =========================================================================
+           [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+           Muestra gradualmente la tabla de parámetros y las calculadoras al bajar.
+           ========================================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.88;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal();
+        });
     </script>
 
 </body>

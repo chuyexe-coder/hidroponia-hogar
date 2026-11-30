@@ -58,7 +58,8 @@
         </div>
 
         <section class="grid-3" id="listaCultivos">
-            <article class="tarjeta cultivo-item" data-categoria="comestible">
+            <!-- [NUEVO] Se añade class="reveal" a cada ficha técnica de cultivo -->
+            <article class="tarjeta cultivo-item reveal" data-categoria="comestible">
                 <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/c1.jpg" alt="Lechuga hidropónica">
                 </div>
@@ -70,7 +71,7 @@
                 <strong>Sistema ideal:</strong> Raíz flotante.</p>
             </article>
 
-            <article class="tarjeta cultivo-item" data-categoria="aromatica">
+            <article class="tarjeta cultivo-item reveal" data-categoria="aromatica">
                 <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/c2.jpg" alt="Albahaca hidropónica"> 
                 </div>
@@ -82,7 +83,7 @@
                 <strong>Sistema ideal:</strong> Mecha o raíz flotante.</p>
             </article>
 
-            <article class="tarjeta cultivo-item" data-categoria="comestible">
+            <article class="tarjeta cultivo-item reveal" data-categoria="comestible">
                 <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/c3.jpg" alt="Espinaca hidropónica"> 
                 </div>
@@ -94,7 +95,7 @@
                 <strong>Sistema ideal:</strong> Raíz flotante o tubos NFT.</p>
             </article>
 
-            <article class="tarjeta cultivo-item" data-categoria="comestible">
+            <article class="tarjeta cultivo-item reveal" data-categoria="comestible">
                 <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/c4.jpg" alt="Jitomate cherry"> 
                 </div>
@@ -106,7 +107,7 @@
                 <strong>Sistema ideal:</strong> Cubeta holandesa con tezontle.</p>
             </article>
 
-            <article class="tarjeta cultivo-item" data-categoria="comestible">
+            <article class="tarjeta cultivo-item reveal" data-categoria="comestible">
                 <div class="espacio-imagen tarjeta-imagen">
                      <img src="img/c5.jpg" alt="Fresas hidropónicas"> 
                 </div>
@@ -118,7 +119,7 @@
                 <strong>Sistema ideal:</strong> Torres verticales de PVC.</p>
             </article>
 
-            <article class="tarjeta cultivo-item" data-categoria="ornamental">
+            <article class="tarjeta cultivo-item reveal" data-categoria="ornamental">
                 <div class="espacio-imagen tarjeta-imagen">
                     <img src="img/c6.jpg" alt="Potus en agua"> 
                 </div>
@@ -167,6 +168,28 @@
                 tarjeta.style.display = (coincideCat && coincideTexto) ? 'block' : 'none';
             });
         }
+
+        /* =========================================================================
+           [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+           Activa la entrada gradual de las tarjetas de cultivos al hacer scroll.
+           ========================================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.88;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal();
+        });
     </script>
 
 </body>

@@ -64,7 +64,8 @@
             <p>Te acompañamos en tus primeros cultivos para que tu experiencia sea exitosa desde el día uno.</p>
         </div>
 <!-- Bloque auxiliar utilizando componentes de Bootstrap para el acordeón de preguntas -->
-<section class="container my-5">
+<!-- [NUEVO] Se añade class="reveal" a la sección del acordeón de Bootstrap -->
+<section class="container my-5 reveal">
     <div class="text-center mb-4">
       
         <h2 class="fw-bold" style="color: #14532d;">Preguntas Clave antes de Empezar</h2>
@@ -119,7 +120,8 @@
 </section>
         <div class="hero" style="grid-template-columns: 1fr 1fr; align-items: start;">
             <!-- ACORDEÓN DE PREGUNTAS FRECUENTES CON JS -->
-            <div>
+            <!-- [NUEVO] Se añade class="reveal" al bloque de preguntas frecuentes -->
+            <div class="reveal">
                 <h2>Preguntas Frecuentes (Haz clic para ver)</h2>
 
                 <div class="tarjeta" style="margin-bottom: 1rem; cursor: pointer;" onclick="toggleFaq(1)">
@@ -145,7 +147,8 @@
             </div>
 
             <!-- FORMULARIO CON CONTADOR Y RESPUESTA PERSONALIZADA -->
-            <div class="tarjeta">
+            <!-- [NUEVO] Se añade class="reveal" al formulario de asesoría gratuita -->
+            <div class="tarjeta reveal">
                 <h2>Solicita Asesoría Gratuita</h2>
                 <form onsubmit="enviarFormulario(event)">
                     <div class="form-grupo">
@@ -180,7 +183,8 @@
             </div>
             
             <!-- FORMULARIO DE GOOGLE CON DISEÑO MODERNO -->
-            <div style="grid-column: 1 / -1;">
+            <!-- [NUEVO] Se añade class="reveal" al contenedor del Google Form -->
+            <div class="reveal" style="grid-column: 1 / -1;">
                 <div class="tarjeta-formulario-moderna p-4">
                     <div class="encabezado-formulario-estilo">
                         <div class="d-flex justify-content-between align-items-center">
@@ -239,6 +243,28 @@
             e.target.reset();
             contarCaracteres();
         }
+
+        /* =========================================================================
+           [NUEVO] SCRIPT DE APARICIÓN GRADUAL (SCROLL REVEAL)
+           Activa la aparición gradual de los acordeones y formularios al bajar.
+           ========================================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.88;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal();
+        });
     </script>
 <!-- Script externo de Bootstrap para habilitar la interactividad de los componentes (como el acordeón) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
